@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giải mã mã nộp bài</title><link rel="stylesheet" href="assets/style.css?v=20261212a"></head>
+<body><main><h1>Giải mã mã nộp bài</h1>
+<p style="color:var(--muted)">Dán một hoặc nhiều mã (mỗi mã một dòng) bắt đầu bằng VL12.</p>
+<textarea id="in" rows="6"></textarea><div class="row"><button class="primary" id="go">Giải mã</button></div><div id="out"></div></main>
+<script>
+document.getElementById('go').onclick=function(){
+  var out=document.getElementById('out');out.innerHTML='';
+  document.getElementById('in').value.split(/\s+/).filter(Boolean).forEach(function(c){
+    var d;try{d=JSON.parse(decodeURIComponent(escape(atob(c.replace(/^VL12\./,'')))))}catch(e){out.insertAdjacentHTML('beforeend','<p>Mã lỗi: '+c.slice(0,20)+'…</p>');return}
+    var h='<div class="card"><b>'+d.name+'</b> · '+d.cls+' · '+d.school+' · '+d.stars+' sao<table><tr><th>Mục</th><th>Nghĩ(s)</th><th>Tổng(s)</th><th>Sai</th><th>Cờ</th></tr>';
+    d.items.forEach(function(x){h+='<tr><td>'+x.id+'</td><td>'+x.think+'</td><td>'+x.total+'</td><td>'+x.wrong+'</td><td>'+(x.flags||[]).join(', ')+'</td></tr>'});
+    out.insertAdjacentHTML('beforeend',h+'</table></div>');
+  });
+};
+</script></body></html>
