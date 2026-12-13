@@ -373,8 +373,9 @@ function progSave(){
   G0=g;ls(GKEY,JSON.stringify(g));
   // điểm tóm tắt cho trang mục lục
   var sc={};try{sc=JSON.parse(ls(SKEY)||'{}')||{}}catch(e){}
-  var nd=Object.keys(R).length,st=Object.keys(R).filter(function(k){return R[k].star}).length,old=sc[L.id]||{};
-  sc[L.id]={stars:st,done:nd,n:items.length,total:L.total,best:Math.max(old.best||0,nd===items.length?st:0),at:now()};
+  var nd=Object.keys(R).length,st=Object.keys(R).filter(function(k){return R[k].star}).length;var PG=(location.pathname.split('/').pop()||'').replace(/\.html$/,'')||L.id,old=sc[PG]||{};
+  var seq=items.map(function(x){var r=R[x.i];return r?(r.star?'1':'0'):'-'}).join('');
+  sc[PG]={seq:seq,stars:st,done:nd,n:items.length,total:L.total,best:Math.max(old.best||0,nd===items.length?st:0),at:now()};
   ls(SKEY,JSON.stringify(sc))}
 function markLost(it,why){
   if(!started)return;G0=G0||{v:1,n:items.length,R:{},lost:{},lq:{}};
