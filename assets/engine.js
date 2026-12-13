@@ -95,13 +95,20 @@ function updateScore(){var n=items.filter(function(x){return x.star}).length;$('
 function complete(it){
   if(it.done)return;it.done=true;done++;it.tTotal=now()-it.tStart;
   if(it.tThink==null)it.tThink=it.tTotal;
+  progSave();
   var nx=items[it.i+1], b=E('button','primary next', nx?('Tiếp: '+esc(nx.d.title)):'Xem bẫy tư duy');
   b.onclick=function(){b.remove();nx?reveal(it.i+1):showTraps()};
   $('.foot',it.sec).appendChild(b);
 }
 function reveal(i){
   var it=items[i];cur=i;it.sec.classList.remove('glock');it.tStart=now();
+  var lost=G0&&G0.lost[i];
+  if(lost&&it.d.kind==='mc'&&G0.lq[i])it.d.q=G0.lq[i];
   if(it.d.kind==='mc')renderMC(it);else if(it.d.kind==='ms')renderMS(it);else renderTF(it);
+  if(lost){ // lần trước đã mất sao ở mục này rồi tải lại trang: làm lại để hiểu, không có sao
+    if(lost==='wrong')it.wrong=1;else if(lost==='rwrong')it.rwrong=1;else if(lost==='hint')it.hint=true;else if(lost==='moves')it.changes=21;
+    it.lostPrev=true;flag(it,'tải lại trang sau khi sai');
+    $('.body',it.sec).insertAdjacentHTML('afterbegin','<div class="hint">Lần trước em đã '+(lost==='hint'?'dùng gợi ý':lost==='moves'?'kéo thanh trượt quá 20 lần':'chọn sai')+' ở mục này nên mục này không còn sao. Em vẫn làm lại để hiểu bài.</div>')}
   setTimeout(function(){it.sec.scrollIntoView({behavior:RM?'auto':'smooth',block:'start'})},60);
 }
 
@@ -141,6 +148,7 @@ function pickMC(it,q,idx,btn,op,msg,isReason){
   }else{
     btn.classList.add('wrong');btn.disabled=true;
     if(isReason){it.rwrong=(it.rwrong||0)+1;flag(it,'sai lí do')}else{it.wrong++;if(it.firstWrong==null)it.firstWrong=q.o[idx]}
+    markLost(it,isReason?'rwrong':'wrong');
     if(it.wrong+(it.rwrong||0)>=2)flag(it,'thử từng đáp án');
     if(it.d.retest)flag(it,'sai khi đổi số');
     msg.innerHTML='<div class="hint">Gợi ý: '+fmt(esc(it.d.q.h||'Đọc lại đề.'))+'<span class="cd"></span></div>';
@@ -164,7 +172,7 @@ function renderMS(it){
       if(activeMS&&!activeMS.done&&activeMS.d.m.ok(labState))finishMS(activeMS);
     });
     $('#sls',labNode).addEventListener('change',function(){ if(activeMS&&!activeMS.done){activeMS.changes++;
-      if(activeMS.changes>20){flag(activeMS,'chỉnh mò');if(activeMS.star)setStar(activeMS,false)}} });
+      if(activeMS.changes>20){flag(activeMS,'chỉnh mò');if(activeMS.star)setStar(activeMS,false);markLost(activeMS,'moves')}} });
     loop();
   }
   body.appendChild(labNode);
@@ -176,7 +184,7 @@ function renderMS(it){
     paintLab()})();
   activeMS=it;
   var hb=E('button',null,'💡 Gợi ý (dùng gợi ý thì mất sao)'), hm=E('div');
-  hb.onclick=function(){it.hint=true;flag(it,'dùng gợi ý');setStar(it,false);hm.innerHTML='<div class="hint">'+fmt(esc(m.h))+'</div>'};
+  hb.onclick=function(){it.hint=true;flag(it,'dùng gợi ý');setStar(it,false);markLost(it,'hint');hm.innerHTML='<div class="hint">'+fmt(esc(m.h))+'</div>'};
   body.appendChild(hb);body.appendChild(hm);it.hb=hb;
   setStar(it,false);it.msStar=true;
   if(m.ok(labState)){}  // phòng trường hợp trạng thái đầu đã đạt
@@ -292,7 +300,8 @@ function openSummary(){
     function fb(){var r=document.createRange();r.selectNodeContents($('#codebox'));var s=getSelection();s.removeAllRanges();s.addRange(r);try{document.execCommand('copy');toast('Đã sao chép mã')}catch(e){toast('Hãy giữ và chọn Sao chép')}}};
   $('#bshare').onclick=function(){if(navigator.share)navigator.share({title:L.title,text:code}).catch(function(){});else toast('Máy này chưa hỗ trợ chia sẻ: hãy dùng Sao chép mã')};
   $('#bdl').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([code],{type:'text/plain'}));a.download=L.id+'-'+(profile.name||'hocsinh').replace(/[^\p{L}\p{N}]+/gu,'_')+'.txt';a.click()};
-  $('#bre').onclick=function(){location.reload()};
+  $('#bre').textContent='Làm lại từ đầu';
+  $('#bre').onclick=function(){if(!confirm('Làm lại từ đầu? Kết quả đang lưu của bài này sẽ bị xoá (điểm cao nhất vẫn giữ).'))return;progClear();location.reload()};
   var bs=$('#bsend'),st=$('#sendst');
   function setSt(c,m){st.className='sendst '+c;st.innerHTML=m}
   if(!window.SUBMIT_URL){bs.disabled=true;setSt('bad','Thầy/cô chưa cài địa chỉ nhận bài. Em mở mục “Không nộp được?” bên dưới để lấy mã nộp.')}
@@ -349,12 +358,64 @@ function celebrate(){
     if(tt<6000)requestAnimationFrame(f);else{cv.remove();lk.remove()}})();
 }
 
+/* ---------- Lưu tiến độ trên máy: tải lại trang không mất sao ---------- */
+var GKEY=PREF+'prog:'+L.id, SKEY=PREF+'scores', G0=null, started=false;
+var KEEP=['star','wrong','rwrong','flags','conf','tThink','tTotal','changes','hint','firstWrong','detail','tfAns'];
+function progLoad(){
+  var g=null;try{g=JSON.parse(ls(GKEY)||'null')}catch(e){}
+  if(!g||g.v!==1||g.n!==items.length||!g.R)return null;
+  g.lost=g.lost||{};g.lq=g.lq||{};return g}
+function progClear(){try{localStorage.removeItem(GKEY)}catch(e){}}
+function progSave(){
+  if(!started)return;
+  var R={};items.forEach(function(x){if(!x.done)return;var r={};KEEP.forEach(function(k){r[k]=x[k]});if(x.d.kind==='mc')r.q=x.d.q;R[x.i]=r});
+  var g={v:1,n:items.length,name:profile.name,T0:T0,R:R,lost:(G0&&G0.lost)||{},lq:(G0&&G0.lq)||{},at:now()};
+  G0=g;ls(GKEY,JSON.stringify(g));
+  // điểm tóm tắt cho trang mục lục
+  var sc={};try{sc=JSON.parse(ls(SKEY)||'{}')||{}}catch(e){}
+  var nd=Object.keys(R).length,st=Object.keys(R).filter(function(k){return R[k].star}).length,old=sc[L.id]||{};
+  sc[L.id]={stars:st,done:nd,n:items.length,total:L.total,best:Math.max(old.best||0,nd===items.length?st:0),at:now()};
+  ls(SKEY,JSON.stringify(sc))}
+function markLost(it,why){
+  if(!started)return;G0=G0||{v:1,n:items.length,R:{},lost:{},lq:{}};
+  if(G0.lost[it.i])return;G0.lost[it.i]=why;if(it.d.kind==='mc')G0.lq[it.i]=it.d.q;progSave()}
+function showDone(it){
+  var d=it.d,body=$('.body',it.sec),h='<p style="color:var(--muted);margin:.2em 0">Em đã làm mục này '+(it.star?'và được sao.':'nhưng không có sao.')+'</p>';
+  it.sec.classList.remove('glock');$('[data-s]',it.sec).innerHTML=starSVG(it.star);
+  if(d.kind==='mc'){$('.txt',it.sec).innerHTML='<small style="color:var(--muted)">'+esc(d.title)+'</small><br>'+fmt(esc(d.q.t));
+    h+='<div class="expl"><b>Đáp án:</b> '+fmt(esc(d.q.o[d.q.c]))+(d.q.r?'. <b>Vì:</b> '+fmt(esc(d.q.r.o[d.q.r.c])):'')+'<br>'+fmt(esc(d.q.e||''))+'</div>'}
+  else if(d.kind==='ms'){$('.txt',it.sec).innerHTML='<small style="color:var(--muted)">'+esc(d.title)+'</small><br>'+fmt(esc(d.m.t.replace(/^Nhiệm vụ \d+:\s*/,'')));
+    h+='<div class="mem"><b>Ghi nhớ:</b> '+fmt(esc(d.m.k))+'</div>'}
+  else{$('.txt',it.sec).innerHTML='<small style="color:var(--muted)">'+esc(d.title)+'</small><br>'+fmt(esc(d.tf.t));
+    h+=d.tf.s.map(function(s,j){var ok=it.tfAns&&it.tfAns[j]===s.v;return '<div class="tfrow '+(ok?'ok':'no')+'"><div>'+String.fromCharCode(97+j)+') '+fmt(esc(s.t))+' → <b>'+(s.v?'Đúng':'Sai')+'</b></div></div>'}).join('')}
+  body.innerHTML=h}
+function resume(g){
+  T0=g.T0||now();var next=-1;
+  items.forEach(function(it){var r=g.R[it.i];
+    if(r){KEEP.forEach(function(k){if(r[k]!==undefined)it[k]=r[k]});if(r.q)it.d.q=r.q;it.done=true;done++;showDone(it)}
+    else if(next<0)next=it.i});
+  updateScore();
+  if(next>=0)reveal(next);else showTraps()}
+
 /* ---------- Sự kiện khởi động ---------- */
+G0=progLoad();
+var nd0=G0?Object.keys(G0.R).length:0, has0=G0&&(nd0>0||Object.keys(G0.lost).length>0);
+if(has0){
+  var st0=Object.keys(G0.R).filter(function(k){return G0.R[k].star}).length;
+  var rb=E('div','resume','<div class="hint"><b>'+(nd0>=items.length?'Em đã làm xong bài này':'Em đang làm dở bài này')+'</b> ('+esc(G0.name||'')+'): xong '+nd0+'/'+items.length+' mục, được '+st0+' sao.</div>');
+  var bnew=E('button',null,'Làm lại từ đầu');
+  bnew.onclick=function(){if(!confirm('Làm lại từ đầu? Kết quả đang lưu của bài này sẽ bị xoá.'))return;progClear();location.reload()};
+  $('#go').textContent=nd0>=items.length?'Xem lại kết quả':'Làm tiếp';
+  $('#go').before(rb);$('#go').after(bnew);
+}
 $('#go').onclick=function(){
   var n=$('#pn').value.trim(),c=$('#pc').value.trim(),s=$('#ps').value.trim();
   if(!n||!c||!s){toast('Em điền đủ họ tên, lớp, trường nhé');return}
   profile={name:n,cls:c,school:s};ls(PREF+'profile',JSON.stringify(profile));
-  s0.classList.add('glock');reveal(0);
+  s0.classList.add('glock');started=true;
+  if(has0&&G0.name===n){resume(G0);return}
+  if(has0){progClear();G0=null;toast('Tên khác với bài đang lưu nên em bắt đầu bài mới.')}
+  T0=now();progSave();reveal(0);
 };
-window.__ENGINE={items:items,state:labState,stars:stars,Q:Q,RT:RT,shuffleQ:shuffleQ};
+window.__ENGINE={items:items,state:labState,stars:stars,Q:Q,RT:RT,shuffleQ:shuffleQ,cur:function(){return cur}};
 })();
