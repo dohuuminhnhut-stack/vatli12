@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="light">
+<title>Soạn nội dung · Vật lí 12</title>
+<style>
+/* Trang soạn có màu riêng, không phụ thuộc giao diện học sinh, để luôn đọc rõ. */
+:root{--bg:#F6F7FB;--card:#fff;--card2:#F1F3F9;--line:#D6DAE6;--ink:#111827;--mute:#4B5563;--main:#3730A3;--main2:#312E81;--acc:#B45309;--accs:#FEF3C7;--accl:#FCD34D;--ok:#15803D;--okbg:#E8F7EE;--bad:#B91C1C;--badbg:#FDECEC}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+#app{max-width:980px;margin:0 auto;padding:12px 14px 80px}
+h1{margin:.1em 0 .2em;font-size:1.6rem}
+.kicker{color:var(--mute);font-size:.85rem;letter-spacing:.05em;text-transform:uppercase}
+.lead{color:var(--mute);margin:.2em 0 .6em}
+button{font:inherit;color:#fff;background:var(--main);border:0;border-radius:10px;padding:9px 14px;min-height:44px;cursor:pointer}
+button:hover{background:var(--main2)}
+button.ghost{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{position:sticky;top:0;z-index:30;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.bar select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);max-width:100%;flex:1 1 260px}
+.status{margin-top:8px;font-size:.92rem;border-radius:10px;padding:8px 12px}
+.status.ok{background:var(--okbg);border:1px solid var(--ok);color:#14532D}
+.status.err{background:var(--badbg);border:1px solid var(--bad);color:#7F1D1D}
+.status ul{margin:4px 0 0;padding-left:20px}
+fieldset{border:1px solid var(--line);border-radius:14px;background:var(--card);margin:16px 0;padding:12px 16px 14px}
+legend{font-weight:700;color:var(--main);padding:0 6px;font-size:1.05rem}
+.blk{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.blk:first-of-type{border-top:0;margin-top:0;padding-top:0}
+.blk h4{margin:0 0 6px;color:var(--acc)}
+label.f{display:block;color:var(--mute);font-size:.9rem;margin-top:8px}
+textarea.f,input.f{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;min-height:44px;margin:3px 0 2px;resize:vertical}
+textarea.f{min-height:46px;overflow:hidden}
+.changed{border-color:var(--acc)!important;box-shadow:0 0 0 2px var(--accs)}
+.opt-row{display:flex;gap:8px;align-items:flex-start}
+.opt-row .letter{flex:0 0 auto;display:flex;align-items:center;gap:4px;min-height:44px;font-weight:700;color:var(--mute)}
+.opt-row .letter input{width:22px;height:22px;accent-color:var(--ok)}
+.opt-row textarea{flex:1}
+.opt-row.right textarea{border-color:var(--ok);background:#F0FDF4}
+.tfrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:start}
+.tfrow .sw{display:flex;gap:4px;margin-top:30px}
+.tfrow .sw button{min-height:44px;padding:8px 12px;background:var(--card2);color:var(--ink);border:2px solid var(--line)}
+.tfrow .sw button.on.t{background:#DCFCE7;border-color:var(--ok);color:#14532D;font-weight:700}
+.tfrow .sw button.on.f{background:#FEE2E2;border-color:var(--bad);color:#7F1D1D;font-weight:700}
+.note{font-size:.88rem;color:var(--mute);margin:4px 0}
+.warn{font-size:.88rem;background:var(--accs);border:1px solid var(--accl);color:#78350F;border-radius:10px;padding:6px 10px;margin:6px 0}
+.help summary{font-weight:600;cursor:pointer}
+.help code,.note code{background:var(--card2);padding:1px 5px;border-radius:5px}
+.xemthu{position:fixed;inset:auto 0 0 0}
+@media (max-width:560px){.tfrow{grid-template-columns:1fr}.tfrow .sw{margin-top:0}}
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="kicker">Vật lí 12 · Nhánh nội dung</div><h1>Soạn nội dung bài học</h1>
+  <p class="lead">Sửa chữ trong các ô bên dưới. Số câu, số phương án và cách chấm được giữ nguyên. Ô đã sửa có viền vàng.</p>
+  <details class="help"><summary>Cách viết ký hiệu và cách đưa bản sửa lên mạng</summary>
+    <p><b>Ký hiệu:</b> chỉ số dưới viết <code>v_0</code>, <code>v_{tb}</code>. Mũ: <code>10^{5}</code> hoặc ký tự sẵn <code>m/s²</code>. Chữ đậm: <code>&lt;b&gt;chữ&lt;/b&gt;</code>. Dấu nhân <code>·</code>, dấu trừ <code>−</code>.</p>
+    <p><b>Các bước:</b> 1) Chọn bài, sửa chữ. 2) Bấm <b>Xem thử</b> để mở bài với bản sửa (chỉ máy này thấy). 3) Bấm <b>Tải file</b>: được file <code>bai-XX.js</code>. 4) Chép đè vào thư mục <code>noi-dung/</code> rồi đưa lên GitHub (hoặc nhờ Claude "đẩy lên GitHub").</p>
+    <p>Câu "Kiểm tra lại (đổi số)", hình thí nghiệm và cách chấm do phần mã (<code>he-thong/thi-nghiem/</code>) tự sinh nên không có ở đây.</p>
+  </details>
+  <div class="bar">
+    <div class="row">
+      <select id="pick" aria-label="Chọn bài"></select>
+      <button type="button" id="bPrev">👁 Xem thử</button>
+      <button type="button" id="bDown">⬇ Tải file</button>
+      <button type="button" class="ghost" id="bReset">↺ Bỏ sửa</button>
+    </div>
+    <div id="status" class="status ok" aria-live="polite">Đang tải…</div>
+  </div>
+  <div id="form"></div>
+</div>
+<script>
+(function(){
+'use strict';
+/* ==== Cấu hình riêng của bộ bài ==== */
+var LOP='12', PFX='vl12', TITLES=["Bài 1: Cấu trúc của chất. Sự chuyển thể", "Bài 2: Nội năng. Định luật I của nhiệt động lực học", "Bài 3: Nhiệt độ. Thang nhiệt độ - Nhiệt kế", "Bài 4: Nhiệt dung riêng", "Bài 5: Nhiệt nóng chảy riêng", "Bài 6: Nhiệt hóa hơi riêng", "Bài 7: Bài tập về vật lí nhiệt", "Bài 8: Mô hình động học phân tử chất khí", "Bài 9: Định luật Boyle", "Bài 10: Định luật Charles", "Bài 11: Phương trình trạng thái khí lí tưởng", "Bài 12: Áp suất khí theo mô hình động học phân tử. Quan hệ giữa động năng phân tử và nhiệt độ", "Bài 13: Bài tập về khí lí tưởng", "Bài 14: Từ trường", "Bài 15: Lực từ tác dụng lên dây dẫn mang dòng điện. Cảm ứng từ", "Bài 16: Từ thông. Hiện tượng cảm ứng điện từ", "Bài 17: Máy phát điện xoay chiều", "Bài 18: Ứng dụng hiện tượng cảm ứng điện từ", "Bài 19: Điện từ trường. Mô hình sóng điện từ", "Bài 20: Bài tập về từ trường", "Bài 21: Cấu trúc hạt nhân", "Bài 22: Phản ứng hạt nhân và năng lượng liên kết", "Bài 23: Hiện tượng phóng xạ", "Bài 24: Công nghiệp hạt nhân", "Bài 25: Bài tập về vật lí hạt nhân"];
+/* =================================== */
+var LET='ABCDEF';
+var INFO=[['chapter','Tên chương'],['grade','Dòng nhỏ trên tên bài (lớp · chương)'],['title','Tên bài'],['intro','Giới thiệu đầu bài'],['cond','Điều kiện, số liệu cho sẵn của thí nghiệm'],['END','Câu chốt cuối bài (hiện ở phần tổng kết)'],['closer','Câu chốt cuối bài (hiện ở phần tổng kết)']];
+var pick=document.getElementById('pick'),form=document.getElementById('form'),st=document.getElementById('status');
+var D=null,ORIG=null,NN='01';
+TITLES.forEach(function(t,i){var o=document.createElement('option');o.value=String(i+1).padStart(2,'0');o.textContent=/^Bài\s/.test(t)?t:'Bài '+(i+1)+'. '+t;pick.append(o)});
+function nkey(){return PFX+':nhap:'+NN}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function clone(o){return JSON.parse(JSON.stringify(o))}
+function get(o,p){return p.reduce(function(a,k){return a==null?a:a[k]},o)}
+function set(o,p,v){var a=o;for(var i=0;i<p.length-1;i++)a=a[p[i]];a[p[p.length-1]]=v}
+function has(k){return D&&D[k]!=null}
+
+function load(nn){
+  NN=nn;st.className='status ok';st.textContent='Đang tải bài '+(+nn)+'…';
+  var old=document.getElementById('ndsrc');if(old)old.remove();
+  delete window.NOI_DUNG;
+  var s=document.createElement('script');s.id='ndsrc';s.src='bai-'+nn+'.js?t='+Date.now();
+  s.onload=function(){
+    if(!window.NOI_DUNG){fail('File bai-'+nn+'.js không có dữ liệu NOI_DUNG.');return}
+    ORIG=clone(window.NOI_DUNG);D=clone(ORIG);
+    var dr=null;try{dr=JSON.parse(localStorage.getItem(nkey())||'null')}catch(e){}
+    if(dr&&dr.id===ORIG.id&&JSON.stringify(dr)!==JSON.stringify(ORIG)&&confirm('Bài '+(+nn)+' có bản nháp đang sửa dở trên máy này. Mở tiếp bản nháp?'))D=dr;
+    render();check()};
+  s.onerror=function(){fail('Không mở được noi-dung/bai-'+nn+'.js. Hãy mở trang này từ trang GitHub của bộ bài (hoặc qua máy chủ thử).')};
+  document.head.append(s)}
+function fail(m){st.className='status err';st.textContent=m;form.innerHTML=''}
+
+/* ---- dựng form ---- */
+function ta(path,label){return '<label class="f">'+label+'</label><textarea class="f" data-p="'+path.join('.')+'" rows="1">'+esc(get(D,path))+'</textarea>'}
+function opts(base,q,name){var h='';q.o.forEach(function(o,j){h+='<div class="opt-row'+(q.c===j?' right':'')+'"><label class="letter"><input type="radio" name="'+name+'" data-c="'+base.join('.')+'" value="'+j+'"'+(q.c===j?' checked':'')+'>'+LET[j]+'</label><textarea class="f" rows="1" data-p="'+base.concat(['o',j]).join('.')+'">'+esc(o)+'</textarea></div>'});return h}
+function render(){
+  var h='<fieldset><legend>Thông tin chung</legend>';
+  INFO.forEach(function(x){if(has(x[0]))h+=ta([x[0]],x[1])});
+  if(has('MINTH'))h+='<label class="f">Số giây tối thiểu cho một câu (trả lời nhanh hơn bị coi là có thể đoán)</label><input class="f" type="number" min="3" max="60" step="1" data-p="MINTH" data-num="1" value="'+esc(D.MINTH)+'" style="max-width:140px">';
+  h+='</fieldset>';
+  if(has('yccd')){h+='<fieldset><legend>Em sẽ làm được (yêu cầu cần đạt)</legend>';D.yccd.forEach(function(_,i){h+=ta(['yccd',i],'Ý '+(i+1))});h+='</fieldset>'}
+  if(has('CARDS')){h+='<fieldset><legend>Công thức bỏ túi ('+D.CARDS.length+' thẻ)</legend>';D.CARDS.forEach(function(_,i){h+='<div class="blk"><h4>Thẻ '+(i+1)+'</h4>'+ta(['CARDS',i,0],'Tên thẻ')+ta(['CARDS',i,1],'Công thức')+ta(['CARDS',i,2],'Ghi chú')+'</div>'});h+='</fieldset>'}
+  h+='<fieldset><legend>Câu hỏi trắc nghiệm ('+D.Q.length+' câu)</legend>';
+  D.Q.forEach(function(q,i){
+    h+='<div class="blk"><h4>Câu '+(i+1)+(i===0?' · Đoán trước khi thí nghiệm':'')+'</h4>'+ta(['Q',i,'t'],'Câu hỏi');
+    h+='<label class="f">Phương án (bấm ô tròn ở phương án đúng)</label>'+opts(['Q',i],q,'c'+i);
+    if(q.h!=null)h+=ta(['Q',i,'h'],'Gợi ý (hiện khi em chọn sai)');
+    if(q.e!=null)h+=ta(['Q',i,'e'],'Giải thích đáp án');
+    if(q.r){h+='<label class="f" style="margin-top:12px"><b>Câu hỏi "vì sao" đi kèm</b></label>'+ta(['Q',i,'r','t'],'Câu hỏi')+opts(['Q',i,'r'],q.r,'r'+i)}
+    h+='</div>'});
+  h+='</fieldset>';
+  if(has('MS')){h+='<fieldset><legend>Nhiệm vụ phòng thí nghiệm ('+D.MS.length+')</legend><div class="warn">Máy chấm nhiệm vụ theo điều kiện viết sẵn trong phần mã. Được sửa câu chữ, nhưng <b>đừng đổi con số</b> trong yêu cầu, nếu không học sinh làm theo lời mà máy chấm sai.</div>';
+    D.MS.forEach(function(m,i){h+='<div class="blk"><h4>Nhiệm vụ '+(i+1)+'</h4>'+ta(['MS',i,'t'],'Yêu cầu')+(m.h!=null?ta(['MS',i,'h'],'Gợi ý'):'')+(m.d!=null?ta(['MS',i,'d'],'Giải thích khi làm xong'):'')+(m.k!=null?ta(['MS',i,'k'],'Ghi nhớ'):'')+'</div>'});
+    h+='</fieldset>'}
+  if(has('TF')){h+='<fieldset><legend>Câu đúng/sai ('+D.TF.length+' câu)</legend>';
+    D.TF.forEach(function(tf,i){h+='<div class="blk"><h4>Câu đúng/sai '+(i+1)+'</h4>'+ta(['TF',i,'t'],'Lời dẫn');
+      tf.s.forEach(function(s,j){var a='abcdef'[j];h+='<div class="tfrow"><div>'+ta(['TF',i,'s',j,'t'],'Ý '+a)+'</div><div class="sw" role="group" aria-label="Ý '+a+' đúng hay sai"><button type="button" class="t'+(s.v?' on':'')+'" data-tf="'+i+'.'+j+'" data-v="1">Đúng</button><button type="button" class="f'+(!s.v?' on':'')+'" data-tf="'+i+'.'+j+'" data-v="0">Sai</button></div></div>'+(s.e!=null?ta(['TF',i,'s',j,'e'],'Giải thích ý '+a):'')});
+      h+='</div>'});
+    h+='</fieldset>'}
+  if(has('TRAPS')){h+='<fieldset><legend>Bẫy tư duy / lưu ý ('+D.TRAPS.length+')</legend><p class="note">Chỉ sửa chữ, đừng đổi chỗ các mục (thứ tự có thể gắn với phương án sai của câu hỏi).</p>';
+    D.TRAPS.forEach(function(t,i){h+='<div class="blk"><h4>Mục '+(i+1)+'</h4>'+(typeof t==='string'?ta(['TRAPS',i],'Nội dung'):ta(['TRAPS',i,'t'],'Tên bẫy')+(t.w!=null?ta(['TRAPS',i,'w'],'Cái bẫy (học sinh hay nghĩ sai thế nào)'):'')+(t.f!=null?ta(['TRAPS',i,'f'],'Cách tránh'):''))+'</div>'});
+    h+='</fieldset>'}
+  if(has('MORE')){h+='<fieldset><legend>Biết thêm</legend>';
+    if(Array.isArray(D.MORE))D.MORE.forEach(function(_,i){h+=ta(['MORE',i],'Đoạn '+(i+1))});
+    else h+='<p class="note">Đoạn đọc thêm cuối bài. Mỗi đoạn đặt trong <code>&lt;p&gt;…&lt;/p&gt;</code>.</p>'+ta(['MORE'],'Nội dung');
+    h+='</fieldset>'}
+  form.innerHTML=h;
+  form.querySelectorAll('textarea.f').forEach(grow);
+  mark()}
+function grow(t){t.style.height='auto';t.style.height=(t.scrollHeight+2)+'px'}
+function mark(){form.querySelectorAll('[data-p]').forEach(function(e){var p=e.dataset.p.split('.');e.classList.toggle('changed',String(get(D,p))!==String(get(ORIG,p)))})}
+window.addEventListener('resize',function(){form.querySelectorAll('textarea.f').forEach(grow)});
+
+form.addEventListener('input',function(ev){var e=ev.target;if(!e.dataset.p)return;var p=e.dataset.p.split('.');
+  set(D,p,e.dataset.num?(+e.value||ORIG.MINTH):e.value);if(e.tagName==='TEXTAREA')grow(e);e.classList.toggle('changed',String(get(D,p))!==String(get(ORIG,p)));save();check()});
+form.addEventListener('change',function(ev){var e=ev.target;if(!e.dataset.c)return;var o=get(D,e.dataset.c.split('.')),v=+e.value;o.c=v;
+  if(o.tr)o.tr[v]=-1; /* phương án đúng không gắn bẫy */
+  form.querySelectorAll('input[name="'+e.name+'"]').forEach(function(r){r.closest('.opt-row').classList.toggle('right',r.checked)});save();check()});
+form.addEventListener('click',function(ev){var b=ev.target.closest('[data-tf]');if(!b)return;var ij=b.dataset.tf.split('.'),s=D.TF[ij[0]].s[ij[1]];s.v=b.dataset.v==='1';
+  b.parentNode.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',(x.dataset.v==='1')===s.v)});save();check()});
+function save(){try{localStorage.setItem(nkey(),JSON.stringify(D))}catch(e){}}
+
+/* ---- kiểm tra cấu trúc ---- */
+function strip(s){return String(s==null?'':s).replace(/<[^>]+>/g,'').trim()}
+function check(){
+  var E=[];function need(p,name){if(get(ORIG,p)!=null&&strip(get(ORIG,p))&&!strip(get(D,p)))E.push(name+' đang trống')}
+  INFO.forEach(function(x){need([x[0]],x[1])});
+  function mc(base,q,n){need(base.concat('t'),n+': câu hỏi');need(base.concat('e'),n+': giải thích');need(base.concat('h'),n+': gợi ý');
+    q.o.forEach(function(o,j){need(base.concat(['o',j]),n+': phương án '+LET[j])});
+    var u={};q.o.forEach(function(o){var k=strip(o).toLowerCase();if(k&&u[k])E.push(n+': có hai phương án giống nhau ("'+strip(o)+'")');u[k]=1});
+    if(!(q.c>=0&&q.c<q.o.length))E.push(n+': chưa chọn phương án đúng')}
+  D.Q.forEach(function(q,i){mc(['Q',i],q,'Câu '+(i+1));if(q.r)mc(['Q',i,'r'],q.r,'Câu '+(i+1)+' (vì sao)')});
+  (D.MS||[]).forEach(function(m,i){['t','h','d','k'].forEach(function(k){need(['MS',i,k],'Nhiệm vụ '+(i+1)+': '+{t:'yêu cầu',h:'gợi ý',d:'giải thích',k:'ghi nhớ'}[k])})});
+  (D.TF||[]).forEach(function(tf,i){need(['TF',i,'t'],'Đúng/sai '+(i+1)+': lời dẫn');tf.s.forEach(function(s,j){need(['TF',i,'s',j,'t'],'Đúng/sai '+(i+1)+': ý '+'abcdef'[j]);need(['TF',i,'s',j,'e'],'Đúng/sai '+(i+1)+': giải thích ý '+'abcdef'[j])});
+    if(tf.s.length>1&&tf.s.every(function(s){return s.v===tf.s[0].v}))E.push('Đúng/sai '+(i+1)+': tất cả các ý cùng '+(tf.s[0].v?'Đúng':'Sai')+' (máy sẽ không phân biệt được học sinh chọn bừa)')});
+  (D.TRAPS||[]).forEach(function(t,i){if(typeof t==='string')need(['TRAPS',i],'Bẫy '+(i+1));else{need(['TRAPS',i,'t'],'Bẫy '+(i+1)+': tên');need(['TRAPS',i,'f'],'Bẫy '+(i+1)+': cách tránh')}});
+  (D.yccd||[]).forEach(function(_,i){need(['yccd',i],'Yêu cầu cần đạt '+(i+1))});
+  (D.CARDS||[]).forEach(function(_,i){need(['CARDS',i,1],'Thẻ '+(i+1)+': công thức')});
+  var n=0;(function cnt(a,b){if(a&&typeof a==='object'){for(var k in a)cnt(a[k],b&&b[k])}else if(String(a)!==String(b))n++})(D,ORIG);
+  if(E.length){st.className='status err';st.innerHTML='<b>'+E.length+' chỗ cần sửa trước khi tải file:</b><ul>'+E.slice(0,8).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+(E.length>8?'<li>…</li>':'')+'</ul>'}
+  else{st.className='status ok';st.innerHTML=n?'Cấu trúc hợp lệ. Đã sửa <b>'+n+'</b> chỗ (viền vàng). Bấm <b>Xem thử</b> để kiểm tra, rồi <b>Tải file</b>.':'Chưa sửa gì. Bài '+(+NN)+' đang giống bản trên máy chủ.'}
+  return E}
+
+/* ---- nút ---- */
+document.getElementById('bPrev').onclick=function(){if(!D)return;try{localStorage.setItem(PFX+':xemthu:'+D.id,JSON.stringify(D))}catch(e){}window.open('../bai-'+NN+'.html?xemthu=1','_blank')};
+document.getElementById('bDown').onclick=function(){if(!D)return;var E=check();if(E.length){alert('Còn '+E.length+' chỗ cần sửa (xem khung đỏ phía trên).');return}
+  var head='/* ============================================================\n   NỘI DUNG '+String(D.title).toUpperCase()+' · VẬT LÍ '+LOP+'\n   Thầy/cô sửa CHỮ trong file này (nên dùng noi-dung/soan-noi-dung.html).\n   Giữ nguyên cấu trúc: dấu nháy "...", dấu phẩy, ngoặc [ ] { }.\n   Xem noi-dung/HUONG_DAN.md để biết ý nghĩa từng khoá.\n   ============================================================ */\n';
+  var txt=head+'window.NOI_DUNG = '+JSON.stringify(D,null,2)+';\n';
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([txt],{type:'text/javascript;charset=utf-8'}));a.download='bai-'+NN+'.js';document.body.append(a);a.click();a.remove();
+  st.className='status ok';st.innerHTML='Đã tải <b>bai-'+NN+'.js</b>. Chép đè vào thư mục <code>noi-dung/</code> rồi đưa lên GitHub.'};
+document.getElementById('bReset').onclick=function(){if(!ORIG)return;if(!confirm('Bỏ mọi chỗ đã sửa ở bài '+(+NN)+' và quay về bản gốc?'))return;D=clone(ORIG);try{localStorage.removeItem(nkey())}catch(e){}render();check()};
+pick.onchange=function(){load(pick.value)};
+var q=(location.hash.match(/bai-(\d\d)/)||[])[1];if(q)pick.value=q;
+load(pick.value);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+/* ================================================================
+   GIAO DIỆN (theme) — đổi màu, ảnh nền cho CẢ 25 BÀI
+   Chỉ cần sửa file này. Có thể tạo tự động từ một bức ảnh bằng
+   giao-dien/tao-giao-dien.html rồi chép đè file này.
+   Đang dùng: giấy kem + chàm (V1).
+   ================================================================ */
+:root,html[data-theme]{
+  /* Nền trang và thẻ */
+  --bg:#FFF8E7;          /* nền trang */
+  --bg2:#FBEFD2;         /* nền ô nhập */
+  --card:#ffffff;        /* nền thẻ câu hỏi */
+  --card2:#FBEFD2;       /* nền phụ (nút phương án, ô số liệu) */
+  --line:#e6d6aa;        /* đường viền */
+  /* Chữ */
+  --text:#1b2766;        /* chữ chính */
+  --muted:#5d6794;       /* chữ phụ */
+  /* Màu chính (nút, viền chọn, khung hình) */
+  --main:#28397F;        /* nút bấm (chữ trên nút phải đọc rõ) */
+  --on-main:#FFF8E7;     /* chữ trên nút màu chính */
+  --sel-bg:#dfe3f5;      /* nền lựa chọn đang chọn */
+  --mem-bg:#e4e8f8;      /* nền ô ghi nhớ */
+  --svg-box:#28397F;     /* vật/khung trong hình thí nghiệm */
+  --svg-stroke:#fffdf5;
+  --svg-label:#1b2766;   /* chữ trong hình */
+  /* Màu nhấn (sao, điểm) */
+  --accent:#FEC345;
+  --accent-tx:#B24A14;   /* chữ màu nhấn */
+  --trap2:#FEC345; --trap2-bg:#fff0c2;
+  --glow:#fff1c9;
+  --star-off1:#d9d2bd; --star-off2:#b8ae92; --star-edge:#cfc6aa;   /* sao chưa đạt */
+  /* Hình thí nghiệm */
+  --particle:#28397F;    /* hạt, phân tử */
+  --paper:#fffdf5;       /* nền khung hình */
+  --grid:#eadfbd;        /* lưới */
+  /* Thẻ tiêu đề bài */
+  --hero:linear-gradient(135deg,#28397F,#1b2766);   /* có thể thêm ảnh: linear-gradient(...),url("anh/ten-anh.jpg") center/cover */
+  --hero-tx:#FFF8E7; --hero-muted:#d6dbf3; --hero-tag:rgba(255,248,231,.16); --hero-tagtx:#FFF8E7; --hero-score:#FEC345;
+  /* Màu đúng / sai / gợi ý: nên giữ xanh lá - đỏ - cam để học sinh quen */
+  --ok:#14502E; --ok-bg:#dcefe2; --expl-bg:#dcefe2;
+  --bad:#B71F30; --bad-bg:#f8d9dd; --trap1:#B71F30; --trap1-bg:#f9dde0;
+  --hint:#DE652E; --hint-bg:#ffe8d2; --hint-tx:#7a3512;
+  /* Dải màu dưới thẻ tiêu đề */
+  --stripe:linear-gradient(90deg,#B71F30 0 20%,#DE652E 20% 40%,#FEC345 40% 60%,#14502E 60% 80%,#28397F 80%);
+}
